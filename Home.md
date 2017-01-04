@@ -106,9 +106,7 @@ Script
     </admin_console>
 
     </config>
-
-
-EOT
+    EOT
 
 
     cp /etc/loolwsd/loolwsd.xml /etc/loolwsd/loolwsd.ori
