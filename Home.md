@@ -3,6 +3,7 @@ Welcome to the collabora-Snap wiki!
 
 Script
 
+<code>
 apt-get  -y install snapd
 snap install --candidate nextcloud
 echo "net.ipv6.conf.all.disable_ipv6 = 1"  >> /etc/sysctl.conf
@@ -160,3 +161,5 @@ systemctl daemon-reload
 systemctl start loolwsd.service
 apt-get -y --purge remove docker.io
 shutdown -r 0
+
+</code>
