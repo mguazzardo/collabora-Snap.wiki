@@ -51,7 +51,6 @@ Script
         <max_concurrency desc="The maximum number of threads to use while processing a document." type="uint" default="4">4</max_concurrency>
     </per_document>
     <loleaflet_html desc="Allows UI customization by replacing the single endpoint of loleaflet.html" type="string" default="loleaflet.html">loleaflet.html</loleaflet_html>
-
     <logging>
         <color type="bool">true</color>
         <level type="string" desc="Can be 0-8, or none (turns off logging), fatal, critical, error, warning, notice, information, debug, trace" default="warning">warning</level>
@@ -108,7 +107,7 @@ Script
         <password desc="The password of the admin console. Must be set."></password>
     </admin_console>
 
-</config>
+    </config>
 
 
 EOT
