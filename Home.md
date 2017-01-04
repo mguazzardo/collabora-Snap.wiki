@@ -1,18 +1,8 @@
-Welcome to the collabora-Snap wiki!
-
-
-echo "# collabora-Snap" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git remote add origin https://github.com/mguazzardo/collabora-Snap.git
-git push -u origin master
-
 
 Script
 
-<code>
-apt-get  -y install snapd
+
+    apt-get  -y install snapd
 snap install --candidate nextcloud
 echo "net.ipv6.conf.all.disable_ipv6 = 1"  >> /etc/sysctl.conf
 echo "net.ipv6.conf.default.disable_ipv6 = 1"  >> /etc/sysctl.conf
