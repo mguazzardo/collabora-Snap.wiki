@@ -36,9 +36,8 @@ Script
     apt-get -y install libcups2 libgl1-mesa-glx libsm6 libpixman-1-0 libxcb-shm0 libxcb-render0 libxrender1 libcairo2-dev sudo
 
 
-
-   cat <<  EOT > /etc/loolwsd/lool.bkp
-   <config>
+    cat <<  EOT > /etc/loolwsd/lool.bkp
+    <config>
     <!-- Note: 'default' attributes are used to document a setting's default value as well as to use as fallback. -->
     <!-- Note: When adding a new entry, a default must be set in WSD in case the entry is missing upon deployment. -->
     <tile_cache_path desc="Path to a directory where to keep the tile cache." type="path" relative="false" default="/var/cache/loolwsd"></tile_cache_path>
