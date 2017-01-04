@@ -49,9 +49,9 @@ Script
     <num_prespawn_children desc="Number of child processes to keep started in advance and waiting for new clients." type="uint" default="1">1</num_prespawn_children>
     <per_document desc="Document-specific settings, including LO Core settings.">
         <max_concurrency desc="The maximum number of threads to use while processing a document." type="uint" default="4">4</max_concurrency>
-    </per_document>
-    <loleaflet_html desc="Allows UI customization by replacing the single endpoint of loleaflet.html" type="string" default="loleaflet.html">loleaflet.html</loleaflet_html>
-    <logging>
+      </per_document>
+      <loleaflet_html desc="Allows UI customization by replacing the single endpoint of loleaflet.html" type="string" default="loleaflet.html">loleaflet.html</loleaflet_html>
+     <logging>
         <color type="bool">true</color>
         <level type="string" desc="Can be 0-8, or none (turns off logging), fatal, critical, error, warning, notice, information, debug, trace" default="warning">warning</level>
         <file enable="false">
@@ -65,8 +65,6 @@ Script
             <property name="flush" desc="Enable/disable flushing after each entry. May harm performance.">false</property>
         </file>
     </logging>
-
-
     <trace desc="Dump commands and notifications for replay" enable="true">
         <path desc="Output file path" compress="true">/tmp/looltrace.gz</path>
         <filter>
@@ -113,43 +111,41 @@ Script
 EOT
 
 
-cp /etc/loolwsd/loolwsd.xml /etc/loolwsd/loolwsd.ori
-cp /etc/loolwsd/lool.bkp /etc/loolwsd/loolwsd.xml
+    cp /etc/loolwsd/loolwsd.xml /etc/loolwsd/loolwsd.ori
+    cp /etc/loolwsd/lool.bkp /etc/loolwsd/loolwsd.xml
 
-useradd lool
-sudo setcap cap_fowner,cap_mknod,cap_sys_chroot=ep /usr/bin/loolforkit
-sudo setcap cap_sys_admin=ep /usr/bin/loolmount
-mkdir /var/cache/loolwsd/ -p
-mkdir /opt/lool/child-roots/ -p
-chown -R lool:lool /var/cache/loolwsd/
-chown -R  lool:lool /opt/lool/child-roots/
-sudo /usr/bin/loolwsd-systemplate-setup /opt/lool/systemplate /opt/collaboraoffice5.1
-sudo chown -R lool:lool /opt/lool/systemplate
-
-
-
-cat << EOF > /etc/systemd/system/loolwsd.service
-
-[Unit]
-Description=loolwsd as a service
-
-[Service]
-User=lool
-ExecStart=/usr/bin/loolwsd --o:sys_template_path=/opt/lool/systemplate --o:lo_template_path=/opt/collaboraoffice5.1 --o:child_root_path=/opt/lool/child-roots --o:file_server_root_path=/usr/share/loolwsd
-ExecReload=/bin/kill -HUP $MAINPID
-KillMode=process
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
-
-EOF
+    useradd lool
+    sudo setcap cap_fowner,cap_mknod,cap_sys_chroot=ep /usr/bin/loolforkit
+    sudo setcap cap_sys_admin=ep /usr/bin/loolmount
+    mkdir /var/cache/loolwsd/ -p
+    mkdir /opt/lool/child-roots/ -p
+    chown -R lool:lool /var/cache/loolwsd/
+    chown -R  lool:lool /opt/lool/child-roots/
+    sudo /usr/bin/loolwsd-systemplate-setup /opt/lool/systemplate /opt/collaboraoffice5.1
+    sudo chown -R lool:lool /opt/lool/systemplate
 
 
-systemctl enable /etc/systemd/system/loolwsd.service
-systemctl daemon-reload
-systemctl start loolwsd.service
-apt-get -y --purge remove docker.io
-shutdown -r 0
 
-</code>
+     cat << EOF > /etc/systemd/system/loolwsd.service
+
+     [Unit]
+     Description=loolwsd as a service
+
+     [Service]
+     User=lool
+     ExecStart=/usr/bin/loolwsd --o:sys_template_path=/opt/lool/systemplate --o:lo_template_path=/opt/collaboraoffice5.1 --o:child_root_path=/opt/lool/child-roots --o:file_server_root_path=/usr/share/loolwsd
+     ExecReload=/bin/kill -HUP $MAINPID
+     KillMode=process
+     Restart=on-failure
+
+     [Install]
+     WantedBy=multi-user.target
+
+     EOF
+
+
+     systemctl enable /etc/systemd/system/loolwsd.service
+     systemctl daemon-reload
+     systemctl start loolwsd.service
+
+
