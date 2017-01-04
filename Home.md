@@ -1,5 +1,6 @@
 
 Script
+Based in: https://help.nextcloud.com/t/tutorial-collabora-2-0-without-using-docker/2546
 
 
     apt-get  -y install snapd
