@@ -1,6 +1,14 @@
 Welcome to the collabora-Snap wiki!
 
 
+echo "# collabora-Snap" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git remote add origin https://github.com/mguazzardo/collabora-Snap.git
+git push -u origin master
+
+
 Script
 
 <code>
