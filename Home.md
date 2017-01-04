@@ -9,54 +9,48 @@ Script
     echo "net.ipv6.conf.lo.disable_ipv6 = 1"  >> /etc/sysctl.conf
     sleep 10
 
-apt-get -y install docker.io
-docker pull collabora/code
-docker run -t -d -p 0.0.0.0:9980:9980 --restart always --cap-add MKNOD collabora/code
+    apt-get -y install docker.io
+    docker pull collabora/code
+    docker run -t -d -p 0.0.0.0:9980:9980 --restart always --cap-add MKNOD collabora/code
 
-CONTENER_ID=$(docker ps | grep colla | awk '{print $1}')
-docker cp $CONTENER_ID:/opt/collaboraoffice5.1/ /opt/
-docker cp $CONTENER_ID:/usr/bin/loolforkit /usr/bin/
-docker cp $CONTENER_ID:/usr/bin/loolmap /usr/bin/
-docker cp $CONTENER_ID:/usr/bin/loolmount /usr/bin/
-docker cp $CONTENER_ID:/usr/bin/looltool /usr/bin/
-docker cp $CONTENER_ID:/usr/bin/loolwsd /usr/bin/
-docker cp $CONTENER_ID:/usr/bin/loolwsd-systemplate-setup /usr/bin/
-docker cp $CONTENER_ID:/etc/loolwsd/ /etc/
-docker cp $CONTENER_ID:/usr/share/loolwsd/ /usr/share/
-docker cp $CONTENER_ID:/usr/lib/libPocoCrypto.so.45 /usr/lib/
-docker cp $CONTENER_ID:/usr/lib/libPocoFoundation.so.45 /usr/lib/
-docker cp $CONTENER_ID:/usr/lib/libPocoJSON.so.45 /usr/lib/
-docker cp $CONTENER_ID:/usr/lib/libPocoNet.so.45 /usr/lib/
-docker cp $CONTENER_ID:/usr/lib/libPocoNetSSL.so.45 /usr/lib/
-docker cp $CONTENER_ID:/usr/lib/libPocoUtil.so.45 /usr/lib/
-docker cp $CONTENER_ID:/usr/lib/libPocoXML.so.45 /usr/lib/
-docker stop $CONTENER_ID
-docker rm $CONTENER_ID
+    CONTENER_ID=$(docker ps | grep colla | awk '{print $1}')
+    docker cp $CONTENER_ID:/opt/collaboraoffice5.1/ /opt/
+    docker cp $CONTENER_ID:/usr/bin/loolforkit /usr/bin/
+    docker cp $CONTENER_ID:/usr/bin/loolmap /usr/bin/
+    docker cp $CONTENER_ID:/usr/bin/loolmount /usr/bin/
+    docker cp $CONTENER_ID:/usr/bin/looltool /usr/bin/
+    docker cp $CONTENER_ID:/usr/bin/loolwsd /usr/bin/
+    docker cp $CONTENER_ID:/usr/bin/loolwsd-systemplate-setup /usr/bin/
+    docker cp $CONTENER_ID:/etc/loolwsd/ /etc/
+    docker cp $CONTENER_ID:/usr/share/loolwsd/ /usr/share/
+    docker cp $CONTENER_ID:/usr/lib/libPocoCrypto.so.45 /usr/lib/
+    docker cp $CONTENER_ID:/usr/lib/libPocoFoundation.so.45 /usr/lib/
+    docker cp $CONTENER_ID:/usr/lib/libPocoJSON.so.45 /usr/lib/
+    docker cp $CONTENER_ID:/usr/lib/libPocoNet.so.45 /usr/lib/
+    docker cp $CONTENER_ID:/usr/lib/libPocoNetSSL.so.45 /usr/lib/
+    docker cp $CONTENER_ID:/usr/lib/libPocoUtil.so.45 /usr/lib/
+    docker cp $CONTENER_ID:/usr/lib/libPocoXML.so.45 /usr/lib/
+    docker stop $CONTENER_ID
+    docker rm $CONTENER_ID
 
-apt-get -y install libcups2 libgl1-mesa-glx libsm6 libpixman-1-0 libxcb-shm0 libxcb-render0 libxrender1 libcairo2-dev sudo
+    apt-get -y install libcups2 libgl1-mesa-glx libsm6 libpixman-1-0 libxcb-shm0 libxcb-render0 libxrender1 libcairo2-dev sudo
 
 
 
-cat <<  EOT > /etc/loolwsd/lool.bkp
-
-<config>
-
+   cat <<  EOT > /etc/loolwsd/lool.bkp
+   <config>
     <!-- Note: 'default' attributes are used to document a setting's default value as well as to use as fallback. -->
     <!-- Note: When adding a new entry, a default must be set in WSD in case the entry is missing upon deployment. -->
-
     <tile_cache_path desc="Path to a directory where to keep the tile cache." type="path" relative="false" default="/var/cache/loolwsd"></tile_cache_path>
     <sys_template_path desc="Path to a template tree with shared libraries etc to be used as source for chroot jails for child processes." type="path" relative="true" default="systemplate"></sys_template_path>
     <lo_template_path desc="Path to a LibreOffice installation tree to be copied (linked) into the jails for child processes. Should be on the same file system as systemplate." type="path" relative="false" default="/opt/collaboraoffice5.1"></lo_template_path>
     <child_root_path desc="Path to the directory under which the chroot jails for the child processes will be created. Should be on the same file system as systemplate and lotemplate. Must be an empty directory." type="path" relative="true" default="jails"></child_root_path>
-
-    <server_name desc="Hostname:port of the server running loolwsd. If empty, it's derived from the request." type="string" default=""></server_name>
+ <server_name desc="Hostname:port of the server running loolwsd. If empty, it's derived from the request." type="string" default=""></server_name>
     <file_server_root_path desc="Path to the directory that should be considered root for the file server. This should be the directory containing loleaflet." type="path" relative="true" default="../loleaflet/../"></file_server_root_path>
-
     <num_prespawn_children desc="Number of child processes to keep started in advance and waiting for new clients." type="uint" default="1">1</num_prespawn_children>
     <per_document desc="Document-specific settings, including LO Core settings.">
         <max_concurrency desc="The maximum number of threads to use while processing a document." type="uint" default="4">4</max_concurrency>
     </per_document>
-
     <loleaflet_html desc="Allows UI customization by replacing the single endpoint of loleaflet.html" type="string" default="loleaflet.html">loleaflet.html</loleaflet_html>
 
     <logging>
