@@ -3,11 +3,11 @@ Script
 
 
     apt-get  -y install snapd
-snap install --candidate nextcloud
-echo "net.ipv6.conf.all.disable_ipv6 = 1"  >> /etc/sysctl.conf
-echo "net.ipv6.conf.default.disable_ipv6 = 1"  >> /etc/sysctl.conf
-echo "net.ipv6.conf.lo.disable_ipv6 = 1"  >> /etc/sysctl.conf
-sleep 10
+    snap install --candidate nextcloud
+    echo "net.ipv6.conf.all.disable_ipv6 = 1"  >> /etc/sysctl.conf
+    echo "net.ipv6.conf.default.disable_ipv6 = 1"  >> /etc/sysctl.conf
+    echo "net.ipv6.conf.lo.disable_ipv6 = 1"  >> /etc/sysctl.conf
+    sleep 10
 
 apt-get -y install docker.io
 docker pull collabora/code
